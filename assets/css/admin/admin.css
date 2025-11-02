@@ -1,0 +1,127 @@
+/* SP Gallery Admin Styles
+ * @package spgallery
+ */
+/* === Gallery Metabox === */
+#spg-gallery-container {
+  margin: 10px 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 10px;
+}
+#spg-gallery-container .spg-thumb {
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+}
+#spg-gallery-container .spg-thumb img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+#spg-gallery-container .spg-gallery-buttons {
+  margin: 15px 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+}
+
+/* === Admin Dashboard === */
+.spg-admin-dashboard .spg-admin-tabs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+.spg-admin-dashboard .spg-admin-tabs .spg-tab-button {
+  padding: 10px 20px;
+  background: #f9f9f9;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  margin-right: 5px;
+  cursor: pointer;
+  -webkit-transition: background 0.2s ease;
+  transition: background 0.2s ease;
+}
+.spg-admin-dashboard .spg-admin-tabs .spg-tab-button.active {
+  background: #fff;
+  border-bottom: 1px solid #fff;
+  margin-bottom: -1px;
+}
+.spg-admin-dashboard .spg-tab-content {
+  display: none;
+}
+.spg-admin-dashboard .spg-tab-content.active {
+  display: block;
+}
+.spg-admin-dashboard .spg-stats-grid {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 1fr 15px 1fr;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.spg-admin-dashboard .spg-stat-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  background: #fff;
+  border-radius: 4px;
+}
+.spg-admin-dashboard .spg-stat-card .spg-stat-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+}
+.spg-admin-dashboard .spg-stat-card .spg-stat-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.spg-admin-dashboard .spg-stat-card .spg-stat-count {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+.spg-admin-dashboard .spg-stat-card .spg-stat-actions .button {
+  margin-right: 5px;
+}
+.spg-admin-dashboard .spg-quick-actions {
+  border: 1px solid #ccc;
+  padding: 15px;
+  background: #fff;
+  border-radius: 4px;
+}
+.spg-admin-dashboard .spg-quick-actions .spg-shortcode-example {
+  background: #f9f9f9;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 3px;
+}
+.spg-admin-dashboard .spg-quick-actions .spg-shortcode-example code {
+  background: none;
+  font-family: monospace;
+}
+
+/* === Responsive === */
+@media screen and (max-width: 782px) {
+  .spg-admin-dashboard .spg-stats-grid {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+  }
+}
+/*# sourceMappingURL=admin.css.map */

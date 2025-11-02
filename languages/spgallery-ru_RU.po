@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SP Gallery\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-02 00:16+0000\n"
+"PO-Revision-Date: 2025-11-02 02:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: Русский\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && "
+"n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.3; php-8.2.27\n"
+"X-Domain: spgallery"
+
+#: includes/cpt/class-cpt-register.php:63
+#, php-format
+msgid "%s Archives"
+msgstr "Архив %s"
+
+#: includes/cpt/class-cpt-register.php:64
+#, php-format
+msgid "%s Attributes"
+msgstr "Атрибуты %s"
+
+#. Description of the plugin
+msgid ""
+"A flexible gallery plugin for showcasing products and portfolios with tabs, "
+"sliders, and lightbox."
+msgstr ""
+"Гибкий плагин галереи для демонстрации продуктов и портфолио с вкладками, "
+"слайдерами и лайтбоксом."
+
+#: includes/admin/pages/settings-page.php:115
+msgid "About Products"
+msgstr "О продуктах"
+
+#: includes/admin/class-admin-gallery-metabox.php:38
+msgid "Add Images"
+msgstr "Добавить изображения"
+
+#: includes/admin/class-admin-gallery-metabox.php:65
+msgid "Add images for this project. They will appear in the portfolio gallery."
+msgstr ""
+"Добавьте изображения для этого проекта. Они будут отображаться в галерее "
+"портфолио."
+
+#: includes/admin/pages/settings-page.php:81
+msgid "Add New"
+msgstr "Добавить"
+
+#: includes/cpt/class-cpt-register.php:53
+#: includes/cpt/class-cpt-register.php:54
+#: includes/cpt/class-cpt-register.php:87
+#, php-format
+msgid "Add New %s"
+msgstr "Добавить %s"
+
+#: includes/cpt/class-cpt-register.php:90
+#, php-format
+msgid "Add or remove %s"
+msgstr "Добавить или удалить %s"
+
+#: includes/admin/class-admin-gallery-metabox.php:148
+msgid "Add to gallery"
+msgstr "Добавить в галерею"
+
+#: templates/product/archive-product-category.php:47
+msgid "All"
+msgstr "Все"
+
+#: includes/cpt/class-cpt-register.php:62
+#: includes/cpt/class-cpt-register.php:82
+#, php-format
+msgid "All %s"
+msgstr "Все %s"
+
+#: templates/product/archive-product-category.php:97
+#: templates/project/archive-project-category.php:21
+msgid "Category not found"
+msgstr "Категория не найдена"
+
+#: includes/cpt/class-cpt-register.php:91
+#, php-format
+msgid "Choose from the most used %s"
+msgstr "Выберите из самых популярных %s"
+
+#: includes/admin/class-admin-gallery-metabox.php:60
+msgid "Clear All"
+msgstr "Очистить все"
+
+#: includes/admin/class-admin-page-settings.php:37
+msgid "Dashboard"
+msgstr "Панель управления"
+
+#: includes/admin/class-admin-page-settings.php:36
+msgid "Dashboard - SP Gallery"
+msgstr "Панель управления - SP Gallery"
+
+#: includes/admin/pages/settings-page.php:106
+msgid "Display all projects"
+msgstr "Показать все проекты"
+
+#: includes/cpt/class-cpt-register.php:55
+#: includes/cpt/class-cpt-register.php:85
+#, php-format
+msgid "Edit %s"
+msgstr "Редактировать %s"
+
+#: includes/admin/class-admin-gallery-metabox.php:37
+msgid "Edit Gallery"
+msgstr "Редактировать галерею"
+
+#: includes/admin/class-admin-page-settings.php:56
+msgid "Enable Lightbox"
+msgstr "Включить Лайтбокс"
+
+#: includes/admin/class-admin-page-settings.php:67
+msgid "Enable lightbox effect for gallery images"
+msgstr "Включить эффект лайтбокса для изображений галереи"
+
+#: includes/admin/class-admin-page-settings.php:49
+msgid "Gallery Options"
+msgstr "Параметры Галереи"
+
+#: includes/admin/pages/settings-page.php:92
+msgid "Gallery Settings"
+msgstr "Настройки Галереи"
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "https://sanchenko.top"
+msgstr "https://sanchenko.top"
+
+#: includes/admin/class-admin-gallery-metabox.php:96
+msgid "Images"
+msgstr "изображений"
+
+#: includes/admin/class-admin-gallery-metabox.php:61
+msgid "images"
+msgstr "Изображения"
+
+#: includes/cpt/class-cpt-register.php:65
+#, php-format
+msgid "Insert into %s"
+msgstr "Вставить в %s"
+
+#. Author of the plugin
+msgid "Kyrylo Sanchenko"
+msgstr "Kyrylo Sanchenko"
+
+#: includes/projects/class-projects-render.php:232
+msgid "More projects"
+msgstr "Больше проектов"
+
+#: includes/cpt/class-cpt-register.php:56
+#, php-format
+msgid "New %s"
+msgstr "Новый %s"
+
+#: includes/cpt/class-cpt-register.php:88
+#, php-format
+msgid "New %s Name"
+msgstr "Название нового %s"
+
+#: includes/cpt/class-cpt-register.php:60
+#: includes/cpt/class-cpt-register.php:92
+#, php-format
+msgid "No %s found"
+msgstr "%s не найдено"
+
+#: includes/cpt/class-cpt-register.php:61
+#, php-format
+msgid "No %s found in Trash"
+msgstr "%s не найдено в корзине"
+
+#: includes/catalog/class-catalog-render.php:24
+#: includes/catalog/class-catalog-render.php:34
+msgid "No products found"
+msgstr "Товары не найдены"
+
+#: includes/projects/class-projects-render.php:41
+#: includes/projects/class-projects-render.php:51
+msgid "No projects found"
+msgstr "Проекты не найдены"
+
+#: includes/cpt/class-cpt-register.php:83
+#, php-format
+msgid "Parent %s"
+msgstr "Родительский %s"
+
+#: includes/cpt/class-cpt-register.php:84
+#, php-format
+msgid "Parent %s:"
+msgstr "Родительский %s:"
+
+#: includes/cpt/class-cpt-register.php:81
+#, php-format
+msgid "Popular %s"
+msgstr "Popular %s"
+
+#: includes/cpt/class-cpt-products.php:16
+msgid "Product"
+msgstr "Продукт"
+
+#: includes/admin/pages/settings-page.php:59
+msgid "Product Categories"
+msgstr "Категории продуктов"
+
+#: includes/admin/pages/settings-page.php:24
+#: includes/admin/pages/settings-page.php:54
+msgid "Products"
+msgstr "Продукты"
+
+#: includes/admin/pages/settings-page.php:116
+msgid ""
+"Products are displayed automatically on category pages. No shortcodes needed."
+msgstr ""
+"Продукты отображаются автоматически на страницах категорий. Шорткоды не "
+"требуются."
+
+#: includes/cpt/class-cpt-projects.php:16
+msgid "Project"
+msgstr "Проект"
+
+#: includes/admin/pages/settings-page.php:47
+msgid "Project Categories"
+msgstr "Категории проектов"
+
+#: includes/admin/class-admin-gallery-metabox.php:24
+msgid "Project Gallery"
+msgstr "Галерея проекта"
+
+#: includes/admin/pages/settings-page.php:23
+#: includes/admin/pages/settings-page.php:42
+msgid "Projects"
+msgstr "Проекты"
+
+#: includes/admin/pages/settings-page.php:109
+msgid "Projects by category"
+msgstr "Проекты по категориям"
+
+#: includes/cpt/class-cpt-register.php:59
+#: includes/cpt/class-cpt-register.php:80
+#, php-format
+msgid "Search %s"
+msgstr "Поиск %s"
+
+#: includes/admin/class-admin-gallery-metabox.php:147
+msgid "Select images for gallery"
+msgstr "Выберите изображения для галереи"
+
+#: includes/cpt/class-cpt-register.php:89
+#, php-format
+msgid "Separate %s with commas"
+msgstr "Разделите %s запятыми"
+
+#: includes/admin/pages/settings-page.php:104
+msgid "Shortcodes for Projects"
+msgstr "Шорткоды для проектов"
+
+#. Name of the plugin
+#: includes/admin/class-admin-page-settings.php:25
+#: includes/admin/class-admin-page-settings.php:26
+msgid "SP Gallery"
+msgstr "SP Галерея"
+
+#: includes/admin/pages/settings-page.php:16
+msgid "SP Gallery Dashboard"
+msgstr "Панель управления SP Галереей"
+
+#: includes/cpt/class-cpt-products.php:17
+msgid "SPG Products"
+msgstr "SPG Продукты"
+
+#: includes/cpt/class-cpt-projects.php:17
+msgid "SPG Projects"
+msgstr "SPG Проекты"
+
+#: includes/cpt/class-cpt-register.php:86
+#, php-format
+msgid "Update %s"
+msgstr "Обновить %s"
+
+#: includes/cpt/class-cpt-register.php:66
+#, php-format
+msgid "Uploaded to this %s"
+msgstr "Загружено в этот %s"
+
+#: includes/cpt/class-cpt-register.php:57
+#: includes/cpt/class-cpt-register.php:58
+#, php-format
+msgid "View %s"
+msgstr "Просмотреть %s"
+
+#: includes/admin/pages/settings-page.php:84
+msgid "View All"
+msgstr "Просмотреть все"
+
+#: includes/admin/pages/settings-page.php:117
+msgid "Visit your site to see product categories with interactive tabs."
+msgstr ""
+"Посетите свой сайт, чтобы увидеть категории продуктов с интерактивными "
+"вкладками."
+
+#: includes/admin/pages/settings-page.php:112
+msgid "With limits"
+msgstr "С ограничениями"
+
+#: includes/admin/class-admin-page-settings.php:73
+msgid "You do not have sufficient permissions to access this page."
+msgstr "У вас недостаточно прав для доступа к этой странице."

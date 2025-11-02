@@ -1,0 +1,61 @@
+// Base Components
+// ---------------
+.spg-catalog-category-page {
+    padding: $section-padding 0;
+}
+
+.spg-catalog-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.spg-catalog-wrapper {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+}
+
+// Header Components
+// -----------------
+.spg-catalog-title {
+    font-size: $font-size-xxl;
+    margin-bottom: $spacing-xl;
+    font-weight: $font-weight-normal;
+}
+
+.spg-catalog-description {
+    font-size: $font-size-md;
+    color: $text-secondary;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: $line-height-normal;
+}
+
+// States & Messages
+// -----------------
+.spg-no-products {
+    text-align: center;
+    padding: 60px $container-padding;
+    color: $text-secondary;
+    font-size: $font-size-md;
+    grid-column: 1 / -1;
+}
+
+.spg-category-not-found {
+    text-align: center;
+    padding: $section-padding;
+    color: $text-secondary;
+}
+
+.spg-no-projects {
+    text-align: center;
+    padding: $section-padding;
+    color: $text-secondary;
+}
+
+// Animations
+// ----------
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
