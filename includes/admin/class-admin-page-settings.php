@@ -20,6 +20,9 @@ final class SPG_Admin_Settings_Page {
         add_action('admin_init', [$this, 'admin_init']);
     }
 
+    /**
+     * Register the plugin's top-level admin menu and dashboard submenu.
+     */
     public function add_admin_menu(): void {
         add_menu_page(
             __('SP Gallery', 'spgallery'),
@@ -41,8 +44,19 @@ final class SPG_Admin_Settings_Page {
         );
     }
 
+    /**
+     * Register plugin settings and add settings fields.
+     */
     public function admin_init(): void {
-        register_setting('spgallery_settings', 'spg_enable_lightbox');
+        register_setting(
+            'spgallery_settings',
+            'spg_enable_lightbox',
+            [
+                'type'              => 'string',
+                'default'           => '1',
+                'sanitize_callback' => [ $this, 'sanitize_checkbox' ],
+            ]
+        );
 
         add_settings_section(
             'spg_lightbox_section',
@@ -60,6 +74,19 @@ final class SPG_Admin_Settings_Page {
         );
     }
 
+    /**
+     * Sanitize a checkbox option — returns '1' or '0'.
+     *
+     * @param mixed $value Raw input value.
+     * @return string '1' if checked, '0' otherwise.
+     */
+    public function sanitize_checkbox( $value ): string {
+        return ( '1' === $value ) ? '1' : '0';
+    }
+
+    /**
+     * Render the lightbox enable/disable checkbox field.
+     */
     public function render_lightbox_setting(): void {
         $enabled = get_option('spg_enable_lightbox', '1');
         ?>
@@ -68,6 +95,9 @@ final class SPG_Admin_Settings_Page {
         <?php
     }
 
+    /**
+     * Output the admin settings/dashboard page.
+     */
     public function display_settings_page(): void {
         if (!current_user_can('manage_options')) {
             wp_die(__('You do not have sufficient permissions to access this page.', 'spgallery'));
@@ -76,12 +106,21 @@ final class SPG_Admin_Settings_Page {
         include_once SPG_PLUGIN_PATH . 'includes/admin/pages/settings-page.php';
     }
 
+    /**
+     * Get dashboard stats for display on the admin page.
+     *
+     * @return array Stats data for projects, products, and their categories.
+     */
     public function get_dashboard_stats(): array {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return [];
+        }
+
         return [
-            'projects' => $this->build_stat_block('spg_project', 'Projects', 'dashicons-portfolio'),
-            'products' => $this->build_stat_block('spg_catalog', 'Products', 'dashicons-cart'),
-            'project_categories' => $this->build_term_stat('spg_category', 'Project Categories', 'dashicons-category', 'spg_project'),
-            'product_categories' => $this->build_term_stat('spg_catalog_category', 'Product Categories', 'dashicons-tag', 'spg_catalog'),
+            'projects'           => $this->build_stat_block( 'spg_project', __( 'Projects', 'spgallery' ), 'dashicons-portfolio' ),
+            'products'           => $this->build_stat_block( 'spg_catalog', __( 'Products', 'spgallery' ), 'dashicons-cart' ),
+            'project_categories' => $this->build_term_stat( 'spg_category', __( 'Project Categories', 'spgallery' ), 'dashicons-category', 'spg_project' ),
+            'product_categories' => $this->build_term_stat( 'spg_catalog_category', __( 'Product Categories', 'spgallery' ), 'dashicons-tag', 'spg_catalog' ),
         ];
     }
 

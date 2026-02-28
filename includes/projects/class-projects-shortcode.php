@@ -16,7 +16,13 @@ class SPG_Gallery_Shortcodes {
         add_shortcode('portfolio_gallery', [$this, 'portfolio_shortcode']);
     }
     
-    public function portfolio_shortcode($atts) {
+    /**
+     * Render the [portfolio_gallery] shortcode output.
+     *
+     * @param array $atts Shortcode attributes: category, limit, posts_per_category, show_category_link.
+     * @return string Rendered HTML output.
+     */
+    public function portfolio_shortcode( $atts ): string {
         $atts = shortcode_atts([
             'category' => '',
             'limit' => -1,
@@ -25,10 +31,10 @@ class SPG_Gallery_Shortcodes {
         ], $atts);
         
         $args = [
-            'category' => $atts['category'],
-            'limit' => intval($atts['limit']),
-            'posts_per_category' => intval($atts['posts_per_category']),
-            'show_category_link' => filter_var($atts['show_category_link'], FILTER_VALIDATE_BOOLEAN),
+            'category'           => sanitize_text_field( $atts['category'] ),
+            'limit'              => (int) $atts['limit'],
+            'posts_per_category' => (int) $atts['posts_per_category'],
+            'show_category_link' => filter_var( $atts['show_category_link'], FILTER_VALIDATE_BOOLEAN ),
         ];
         
         ob_start();

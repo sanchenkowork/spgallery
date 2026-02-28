@@ -25,12 +25,17 @@ $current_category = get_queried_object();
         </header>
 
         <?php
-        $subcategories = get_terms([
+        $terms_args = [
             'taxonomy'   => 'spg_catalog_category',
             'parent'     => $current_category->term_id,
             'hide_empty' => true,
-            'lang' => pll_current_language(),
-        ]);
+        ];
+
+        if ( function_exists( 'pll_current_language' ) ) {
+            $terms_args['lang'] = pll_current_language();
+        }
+
+        $subcategories = get_terms( $terms_args );
         ?>
 
         <div class="spg-catalog-wrapper">

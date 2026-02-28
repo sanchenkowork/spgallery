@@ -1,15 +1,15 @@
-// ===== COLORS =====
-// Main colors from current styles
-$primary-color: #3151b7; // Primary blue
-$primary-dark: #2a469d;  // Dark blue
-$primary-light: #4a67d4; // Light blue
+// ===== ЦВЕТА =====
+// Основные цвета из текущих стилей
+$primary-color: #3151b7; // Основной синий
+$primary-dark: #2a469d;  // Темный синий 
+$primary-light: #4a67d4; // Светлый синий
 
-// Text
-$text-primary: #000000;   // Main text
-$text-secondary: #666666; // Secondary text
-$text-light: #9ca3af;     // Light text
+// Текст
+$text-primary: #000000;   // Основной текст
+$text-secondary: #666666; // Вторичный текст
+$text-light: #9ca3af;     // Светлый текст
 
-// Backgrounds
+// Фоны
 $bg-white: #ffffff;
 $bg-light: #f8f8f8;
 $bg-gray: #f5f5f5;
@@ -17,21 +17,21 @@ $bg-dark: rgba(0, 0, 0, 0.7);
 $bg-dark-hover: rgba(0, 0, 0, 0.9);
 $bg-transparent: transparent;
 
-// Borders
+// Границы
 $border-color: #000000;
 $border-light: #e5e7eb;
-$border-primary: var(--ast-global-color-7); // CSS variable from the theme
+$border-primary: var(--ast-global-color-7); // CSS переменная из темы
 
 // Overlay
 $overlay-dark: rgba(0, 0, 0, 0.5);
 $overlay-light: rgba(0, 0, 0, 0.02);
 
-// States
+// Состояния
 $hover-light: #f8f8f8;
 $active-color: var(--ast-global-color-7);
 
-// ===== TYPOGRAPHY =====
-// Font sizes
+// ===== ТИПОГРАФИКА =====
+// Размеры шрифтов
 $font-size-xs: 12px;
 $font-size-sm: 13px;
 $font-size-base: 14px;
@@ -41,19 +41,19 @@ $font-size-xl: 2rem;
 $font-size-xxl: 2.5rem;
 $font-size-hero: 8vw;
 
-// Font weights
+// Насыщенность шрифтов
 $font-weight-light: 300;
 $font-weight-normal: 400;
 $font-weight-medium: 500;
 $font-weight-bold: 700;
 $font-weight-black: 900;
 
-// Line height
+// Высота строки
 $line-height-tight: 1em;
 $line-height-normal: 1.6;
 
-// ===== SIZES AND SPACING =====
-// Spacing
+// ===== РАЗМЕРЫ И ОТСТУПЫ =====
+// Отступы
 $spacing-xs: 5px;
 $spacing-sm: 8px;
 $spacing-md: 10px;
@@ -63,29 +63,29 @@ $spacing-xxl: 16px;
 $spacing-xxxl: 18px;
 $spacing-xxxxl: 20px;
 
-// Large paddings
+// Большие отступы
 $section-padding: 40px;
 $section-padding-large: 135px;
 $container-padding: 20px;
 $element-padding: 24px;
 
-// Element heights
+// Высота элементов
 $button-height: 40px;
 $icon-size: 20px;
 
-// ===== GRID =====
-// Number of columns
+// ===== СЕТКА =====
+// Количество колонок
 $grid-columns-desktop: 3;
 $grid-columns-tablet: 2;
 $grid-columns-mobile: 1;
 $grid-columns-category: 4;
 
-// Grid gaps
+// Отступы сетки
 $grid-gap-desktop: 20px;
 $grid-gap-tablet: 15px;
 $grid-gap-mobile: 15px;
 
-// Aspect ratios
+// Соотношения сторон
 $aspect-ratio: 16/9;
 $aspect-ratio-auto: auto;
 
@@ -95,23 +95,23 @@ $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 $breakpoint-large: 1200px;
 
-// Specific breakpoints from styles
+// Специфические брейкпоинты из стилей
 $breakpoint-600: 600px;
 $breakpoint-1023: 1023px;
 $breakpoint-1024: 1024px;
 $breakpoint-769: 769px;
 
-// ===== EFFECTS =====
-// Shadows
+// ===== ЭФФЕКТЫ =====
+// Тени
 $shadow-base: 0 4px 6px rgba(0, 0, 0, 0.1);
 $shadow-hover: 0 0px 10px rgba(0, 0, 0, 0.25);
 
-// Border radii
+// Скругления
 $border-radius-sm: 8px;
 $border-radius-md: 10px;
 $border-radius-lg: 50%;
 
-// Animations
+// Анимации
 $transition-fast: 0.2s ease;
 $transition-base: 0.3s ease;
 $transition-slow: 0.5s ease;
@@ -124,13 +124,13 @@ $z-index-base: 1;
 $z-index-overlay: 10;
 $z-index-modal: 9999;
 
-// ===== CONTAINERS =====
+// ===== КОНТЕЙНЕРЫ =====
 $container-max-width: 1200px;
 $container-max-width-wide: 1320px;
 $container-max-width-narrow: 900px;
 $container-max-width-tight: 600px;
 
-// ===== SPECIFIC VARIABLES =====
+// ===== СПЕЦИФИЧЕСКИЕ ПЕРЕМЕННЫЕ =====
 // Swiper
 $swiper-navigation-size: 40px;
 $swiper-pagination-size: 10px;

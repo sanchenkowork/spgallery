@@ -22,30 +22,57 @@ class SPGallery_Assets {
     ];
 
     public function register_all(): void {
-        $this->register_assets('style', $this->styles);
-        $this->register_assets('script', $this->scripts);
+        $this->register_assets( 'style', $this->styles );
+        $this->register_assets( 'script', $this->scripts );
     }
 
-private function register_assets(string $type, array $assets): void {
-    foreach ($assets as $handle => $data) {
-        $url = SPG_PLUGIN_URL . $data[0];
-        if ($type === 'style') {
-            [$path, $deps, $ver] = $data;
-            wp_register_style($handle, $url, $deps, $ver);
-        } else {
-            [$path, $deps, $ver, $in_footer] = $data;
-            wp_register_script($handle, $url, $deps, $ver, $in_footer ?? false);
+    /**
+     * Register styles or scripts only if the file exists on disk.
+     *
+     * @param string $type  'style' or 'script'.
+     * @param array  $assets Associative array of handle => asset config.
+     */
+    private function register_assets( string $type, array $assets ): void {
+        foreach ( $assets as $handle => $data ) {
+            $relative_path = $data[0];
+            $full_path     = SPG_PLUGIN_PATH . $relative_path;
+
+            // Skip registration silently if the file does not exist.
+            if ( ! file_exists( $full_path ) ) {
+                continue;
+            }
+
+            $url = SPG_PLUGIN_URL . $relative_path;
+
+            if ( $type === 'style' ) {
+                [ , $deps, $ver ] = $data;
+                wp_register_style( $handle, $url, $deps, $ver );
+            } else {
+                [ , $deps, $ver, $in_footer ] = $data;
+                wp_register_script( $handle, $url, $deps, $ver, $in_footer ?? false );
+            }
         }
     }
-}
 
     public function enqueue_frontend(): void {
-        $this->enqueue_styles(['spgallery-frontend', 'spgallery-catalog', 'spgallery-lightbox', 'spgallery-swiper']);
-        $this->enqueue_scripts(['spgallery-lightbox', 'spgallery-swiper', 'spgallery-frontend']);
+        $lightbox_enabled = get_option( 'spg_enable_lightbox', '1' ) === '1';
 
-        wp_localize_script('spgallery-lightbox', 'lightbox_settings', [
-            'imagePath' => esc_url(SPG_PLUGIN_URL . 'assets/vendors/lightbox2/images/')
-        ]);
+        // Core frontend styles — always loaded.
+        $styles  = [ 'spgallery-frontend', 'spgallery-swiper' ];
+        $scripts = [ 'spgallery-swiper', 'spgallery-frontend' ];
+
+        // Lightbox assets — only when the option is enabled.
+        if ( $lightbox_enabled ) {
+            $styles[]  = 'spgallery-lightbox';
+            $scripts[] = 'spgallery-lightbox';
+
+            wp_localize_script( 'spgallery-lightbox', 'lightbox_settings', [
+                'imagePath' => esc_url( SPG_PLUGIN_URL . 'assets/vendors/lightbox2/images/' ),
+            ] );
+        }
+
+        $this->enqueue_styles( $styles );
+        $this->enqueue_scripts( $scripts );
     }
 
     public function enqueue_admin(string $hook): void {

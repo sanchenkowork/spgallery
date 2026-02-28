@@ -67,23 +67,37 @@ class SPG_Admin_Handler {
         <?php
     }
 
-    public function save_gallery(int $post_id): void {
+    public function save_gallery( int $post_id ): void {
+        // Skip revisions — they trigger save_post but should never update gallery meta.
+        if ( wp_is_post_revision( $post_id ) ) {
+            return;
+        }
+
+        // Nonce, autosave, and capability checks.
         if (
-            !isset($_POST['spg_gallery_nonce_field']) ||
-            !wp_verify_nonce($_POST['spg_gallery_nonce_field'], 'spg_gallery_nonce') ||
-            (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) ||
-            !current_user_can('edit_post', $post_id)
+            ! isset( $_POST['spg_gallery_nonce_field'] ) ||
+            ! wp_verify_nonce( sanitize_key( $_POST['spg_gallery_nonce_field'] ), 'spg_gallery_nonce' ) ||
+            ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ||
+            ! current_user_can( 'edit_post', $post_id )
         ) {
             return;
         }
 
-        $gallery_data = isset($_POST['spg_gallery']) ? sanitize_text_field($_POST['spg_gallery']) : '';
-        $ids = array_filter(array_map('intval', explode(',', $gallery_data)));
+        // wp_unslash() removes slashes WordPress adds to POST data before sanitizing.
+        $gallery_data = isset( $_POST['spg_gallery'] )
+            ? sanitize_text_field( wp_unslash( $_POST['spg_gallery'] ) )
+            : '';
 
-        if (!empty($ids)) {
-            update_post_meta($post_id, '_spg_gallery', $ids);
+        // Convert comma-separated string to array of positive integers.
+        $raw_ids = array_filter( array_map( 'absint', explode( ',', $gallery_data ) ) );
+
+        // Keep only IDs that are actual image attachments in the media library.
+        $valid_ids = array_values( array_filter( $raw_ids, 'wp_attachment_is_image' ) );
+
+        if ( ! empty( $valid_ids ) ) {
+            update_post_meta( $post_id, '_spg_gallery', $valid_ids );
         } else {
-            delete_post_meta($post_id, '_spg_gallery');
+            delete_post_meta( $post_id, '_spg_gallery' );
         }
     }
 

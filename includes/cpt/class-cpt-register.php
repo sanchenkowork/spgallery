@@ -97,4 +97,5 @@ final class SPG_CPT_Register {
     }
 }
 
+// Автоматическая инициализация
 SPG_CPT_Register::get_instance();

@@ -1,8 +1,6 @@
 jQuery(document).ready(function($) {
     let frame;
 
-    console.log('SPG Gallery script loaded');
-
     // Tabs
     $('.spg-tab-button').on('click', function() {
         const tabId = $(this).data('tab');
@@ -14,7 +12,6 @@ jQuery(document).ready(function($) {
     // Open media frame
     $('#spg_add_images').on('click', function(e) {
         e.preventDefault();
-        console.log('Add images button clicked');
 
         if (frame) {
             frame.open();
@@ -25,8 +22,6 @@ jQuery(document).ready(function($) {
             .split(',')
             .map(id => parseInt(id.trim()))
             .filter(id => !isNaN(id) && id > 0);
-
-        console.log('Current IDs:', currentIds);
 
         frame = wp.media({
             title: 'Select project images',
@@ -48,7 +43,6 @@ jQuery(document).ready(function($) {
             const newIds = [];
             const container = $('#spg-gallery-container');
 
-            console.log('Selected items:', selection.length);
             container.empty();
 
             selection.each(attachment => {
@@ -56,8 +50,6 @@ jQuery(document).ready(function($) {
                 newIds.push(id);
 
                 const thumbUrl = attachment.attributes?.sizes?.thumbnail?.url || attachment.attributes.url;
-                console.log('Adding image:', id, thumbUrl);
-
                 if (thumbUrl) {
                     container.append(`
                         <div class="spg-thumb" data-id="${id}">

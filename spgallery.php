@@ -3,7 +3,7 @@
  * Plugin Name: SP Gallery
  * Plugin URI:  https://sanchenko.top
  * Description: A flexible gallery plugin for showcasing products and portfolios with tabs, sliders, and lightbox.
- * Version:     1.4
+ * Version:     2.0.0
  * Author:      Kyrylo Sanchenko
  * Author URI:  https://sanchenko.top
  * Text Domain: spgallery
@@ -35,8 +35,37 @@ function spg_load_textdomain(): void {
 }
 add_action('init', 'spg_load_textdomain');
 
-function spg_init() {
+/**
+ * Run on plugin activation.
+ * Sets default option values and flushes rewrite rules so CPT slugs work immediately.
+ */
+function spg_activate(): void {
+    // Register CPTs first so flush_rewrite_rules() picks them up.
+    require_once SPG_PLUGIN_PATH . 'includes/cpt/class-cpt-base.php';
+    require_once SPG_PLUGIN_PATH . 'includes/cpt/class-cpt-projects.php';
+    require_once SPG_PLUGIN_PATH . 'includes/cpt/class-cpt-products.php';
+    require_once SPG_PLUGIN_PATH . 'includes/cpt/class-cpt-register.php';
+
+    // Set default options only if they don't already exist.
+    add_option( 'spg_enable_lightbox', '1' );
+
+    flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'spg_activate' );
+
+/**
+ * Run on plugin deactivation.
+ * Flushes rewrite rules so CPT slugs are removed cleanly.
+ */
+function spg_deactivate(): void {
+    flush_rewrite_rules();
+}
+register_deactivation_hook( __FILE__, 'spg_deactivate' );
+
+// Initialize plugin.
+function spg_init(): SPGallery_Plugin {
     return SPGallery_Plugin::get_instance();
 }
 
-add_action('plugins_loaded', 'spg_init', 1);
+// Run after all plugins are loaded.
+add_action( 'plugins_loaded', 'spg_init', 1 );

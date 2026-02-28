@@ -19,7 +19,7 @@ class SPGCatalog {
   // === Sliders ===
   initSliders() {
     if (typeof jQuery === 'undefined' || typeof Swiper === 'undefined') {
-      console.warn('SPG Catalog: jQuery или Swiper не загружены');
+      console.warn('SPG Catalog: jQuery or Swiper not loaded.');
       return;
     }
 
@@ -76,7 +76,7 @@ class SPGCatalog {
   // === Lightbox ===
   initLightbox() {
     if (typeof lightbox === 'undefined') {
-      console.warn('SPG Catalog: Lightbox не загружен');
+      console.warn('SPG Catalog: Lightbox not loaded.');
       return;
     }
 
@@ -88,7 +88,7 @@ class SPGCatalog {
       fitImagesInViewport: true,
       maxWidth: 1200,
       maxHeight: 800,
-      albumLabel: 'Изображение %1 из %2',
+      albumLabel: 'Image %1 of %2',
       alwaysShowNavOnTouchDevices: true
     });
 
@@ -212,5 +212,4 @@ class SPGTabs {
 // === Init ===
 document.addEventListener('DOMContentLoaded', () => {
   new SPGCatalog();
-  console.log('SPG Catalog initialized');
 });
