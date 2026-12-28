@@ -42,7 +42,7 @@ Live Demo: https://mebzone.com.ua/en/home/
 
 1. Clone or download the repository into your plugins directory:
    ```bash
-   git clone https://github.com/kyrylsanchenko/sp-gallery.git wp-content/plugins/spgallery
+   git clone https://github.com/sanchenkowork/spgallery.git wp-content/plugins/spgallery
    ```
 2. Activate the plugin from **Plugins → Installed Plugins** in the WordPress admin.
 3. Rewrite rules are flushed automatically on activation — no need to visit Permalinks settings.
@@ -177,4 +177,4 @@ Currently included: **English** (default), **Ukrainian** (`uk_UA`), **Russian** 
 ## Author
 
 **Kyrylo Sanchenko**
-[sanchenko.top](https://sanchenko.top)
+[sanchenko.dev](https://sanchenko.dev)
