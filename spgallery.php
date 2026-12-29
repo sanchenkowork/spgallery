@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: SP Gallery
- * Plugin URI:  https://sanchenko.top
+ * Plugin URI:  https://sanchenko.dev
  * Description: A flexible gallery plugin for showcasing products and portfolios with tabs, sliders, and lightbox.
  * Version:     2.0.0
  * Author:      Kyrylo Sanchenko
- * Author URI:  https://sanchenko.top
+ * Author URI:  https://sanchenko.dev
  * Text Domain: spgallery
  */
 
